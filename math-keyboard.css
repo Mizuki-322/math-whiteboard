@@ -1,0 +1,204 @@
+.math-keyboard-launcher {
+  position:fixed;
+  z-index:1100;
+  right:24px;
+  bottom:22px;
+  border:1px solid #8b9cff;
+  border-radius:999px;
+  padding:11px 17px;
+  background:linear-gradient(105deg,#5379d3,#7e6bd5);
+  color:#fff;
+  font-size:13px;
+  font-weight:800;
+  box-shadow:0 9px 28px #0008
+}
+
+.math-keyboard-launcher:hover,.math-keyboard-launcher.active {
+  filter:brightness(1.12)
+}
+
+.math-keyboard-panel {
+  position:fixed;
+  z-index:1101;
+  right:24px;
+  bottom:78px;
+  width:min(580px,calc(100vw - 32px));
+  max-height:min(640px,calc(100vh - 100px));
+  overflow:auto;
+  border:1px solid #5d739d;
+  border-radius:18px;
+  background:#142039;
+  box-shadow:0 24px 70px #000b;
+  padding:17px
+}
+
+.math-keyboard-panel[hidden] {
+  display:none
+}
+
+.math-keyboard-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start
+}
+
+.math-keyboard-header strong {
+  display:block;
+  font-size:16px;
+  color:#edf4ff
+}
+
+.math-keyboard-header span {
+  display:block;
+  color:#91a4c5;
+  font-size:11px;
+  margin-top:3px
+}
+
+.math-keyboard-close {
+  width:29px;
+  height:29px;
+  border:0;
+  border-radius:7px;
+  background:#263957;
+  color:#dce9ff;
+  font-size:22px;
+  line-height:1
+}
+
+.math-keyboard-target {
+  margin:13px 0 10px;
+  color:#b6ccf1;
+  font-size:12px
+}
+
+.math-keyboard-tabs {
+  display:flex;
+  gap:7px;
+  margin-bottom:12px
+}
+
+.math-keyboard-tabs button {
+  border:1px solid #354b6f;
+  border-radius:8px;
+  background:#1a2943;
+  color:#9eb1cf;
+  padding:7px 12px;
+  font-size:11px
+}
+
+.math-keyboard-tabs button.active {
+  background:#334b75;
+  color:#fff;
+  border-color:#738ed0
+}
+
+.math-keyboard-tabs button[hidden] {
+  display:none
+}
+
+.math-keyboard-variable-row {
+  display:flex;
+  gap:7px;
+  margin-bottom:7px
+}
+
+.math-keyboard-variable-row:empty {
+  display:none
+}
+
+.math-keyboard-variable-row .math-key {
+  flex:1
+}
+
+.math-keyboard-grid {
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:7px
+}
+
+.math-key {
+  min-height:41px;
+  border:1px solid #3a4e6f;
+  border-radius:9px;
+  background:#1d2e4b;
+  color:#e4edff;
+  font-family:Consolas,"Microsoft YaHei",sans-serif;
+  font-size:15px
+}
+
+.math-key:hover {
+  background:#34517e;
+  border-color:#8099cb
+}
+
+.math-key:active {
+  transform:translateY(1px);
+  background:#4c689a
+}
+
+.math-keyboard-actions {
+  display:flex;
+  gap:7px;
+  margin-top:13px
+}
+
+.math-keyboard-actions button {
+  border:1px solid #405574;
+  border-radius:8px;
+  background:#263a5a;
+  color:#d7e7ff;
+  padding:8px 11px;
+  font-size:11px
+}
+
+.math-keyboard-actions button:last-child {
+  margin-left:auto;
+  background:#6f90eb;
+  border-color:#6f90eb;
+  color:#0e1a33;
+  font-weight:800
+}
+
+@media(max-width:640px) {
+  .math-keyboard-launcher {
+    right:14px;
+    bottom:14px
+  }
+  .math-keyboard-panel {
+    right:8px;
+    bottom:70px;
+    width:calc(100vw - 16px);
+    padding:13px;
+    max-height:calc(100vh - 86px)
+  }
+  .math-keyboard-grid {
+    gap:5px
+  }
+  .math-key {
+    min-height:42px;
+    font-size:14px
+  }
+  .math-keyboard-actions {
+    flex-wrap:wrap
+  }
+  .math-keyboard-actions button:last-child {
+    margin-left:0;
+    flex:1
+  }
+}
+
+.math-key {
+  min-height:49px;
+  font-family:Georgia,serif;
+  font-size:17px;
+  overflow:hidden
+}
+
+.math-key .katex {
+  font-size:1em
+}
+
+.math-keyboard-variable-row .math-key {
+  min-width:45px
+}

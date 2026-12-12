@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#eef2f8">
+  <title>白板 · 数学辅助理解工具</title>
+  <link rel="stylesheet" href="./vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="./math-keyboard.css">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./vendor/katex/katex.min.js"></script>
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">∿</span><div><strong>白板</strong><small>把想法写出来，和 AI 一起看</small></div></div>
+      <div class="header-actions">
+        <span id="saveStatus" class="save-status" role="status">已保存在此浏览器</span>
+        <button id="exportBoard" class="quiet-button" type="button">导出白板</button>
+        <label class="quiet-button import-button">导入白板<input id="importBoard" type="file" accept="application/json,.json" hidden></label>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="toolbar" aria-label="白板工具">
+        <div class="tool-group" role="group" aria-label="绘制工具">
+          <button class="tool active" type="button" data-tool="select" aria-label="选择" title="选择 (V)"><span aria-hidden="true">↖</span><small>选择</small></button>
+          <button class="tool" type="button" data-tool="pen" aria-label="画笔" title="画笔 (P)"><span aria-hidden="true">✎</span><small>画笔</small></button>
+          <button class="tool" type="button" data-tool="eraser" aria-label="橡皮" title="橡皮 (E)"><span aria-hidden="true">⌫</span><small>橡皮</small></button>
+          <button class="tool" type="button" data-tool="text" aria-label="文字框" title="文字框 (T)"><span aria-hidden="true">T</span><small>文字</small></button>
+          <button class="tool" type="button" data-tool="capture" aria-label="圈选提问" title="圈选提问 (C)"><span aria-hidden="true">▢</span><small>圈选</small></button>
+          <button class="tool" type="button" data-tool="pan" aria-label="移动画布" title="移动画布 (H)"><span aria-hidden="true">✥</span><small>移动</small></button>
+        </div>
+        <div class="tool-options" aria-label="画笔设置">
+          <input id="penColor" type="color" value="#314eae" aria-label="画笔颜色" title="画笔颜色">
+          <label class="width-label" title="画笔粗细"><span>粗细</span><input id="penWidth" type="range" min="2" max="18" value="4" aria-label="画笔粗细"><output id="penWidthValue">4</output></label>
+        </div>
+        <div class="tool-group history-group" role="group" aria-label="历史记录">
+          <button id="undo" class="tool compact" type="button" aria-label="撤销" title="撤销 (Ctrl+Z)">↶</button>
+          <button id="redo" class="tool compact" type="button" aria-label="重做" title="重做 (Ctrl+Shift+Z)">↷</button>
+        </div>
+      </aside>
+
+      <main class="board-area">
+        <div id="viewport" class="viewport" tabindex="0" aria-label="无限白板，使用工具栏选择工具">
+          <div id="world" class="world">
+            <svg id="inkLayer" class="ink-layer" xmlns="http://www.w3.org/2000/svg" aria-label="画笔笔迹"></svg>
+            <div id="noteLayer" class="note-layer"></div>
+          </div>
+          <div id="selectionBox" class="selection-box" hidden></div>
+          <div class="board-hint">画笔可用鼠标书写 · 滚轮缩放 · 按住空格拖动画布</div>
+          <div class="zoom-controls"><button id="zoomOut" type="button" aria-label="缩小">−</button><output id="zoomValue">100%</output><button id="zoomIn" type="button" aria-label="放大">+</button><button id="resetView" type="button">适中</button></div>
+        </div>
+      </main>
+
+      <aside class="inspector" aria-label="白板与 AI">
+        <div class="inspector-head"><span class="eyebrow">协作面板</span><h1>一起看这块白板</h1><p>圈出想问的范围，图片与文字可以一起交给聊天。AI 也能读取结构化的白板内容。</p></div>
+        <section id="emptySelection" class="empty-selection"><div class="empty-icon">▢</div><h2>先圈出一块区域</h2><p>选择左侧「圈选」，在画布上拖出范围。笔迹和文字会进入选区预览。</p></section>
+        <section id="selectionPanel" class="selection-panel" hidden>
+          <div class="section-heading"><h2>当前选区</h2><button id="clearSelection" class="text-button" type="button">清除选区</button></div>
+          <canvas id="capturePreview" aria-label="选区图片预览"></canvas>
+          <p id="selectionSummary" class="selection-summary"></p>
+          <div class="action-stack"><button id="copyImage" class="primary-button" type="button">复制选区图片</button><button id="copyContext" class="secondary-button" type="button">复制选区上下文</button><button id="downloadImage" class="secondary-button" type="button">下载 PNG</button></div>
+          <p class="helper-copy">在聊天里粘贴图片，再问你关心的问题。复制上下文可提供文字、公式与笔迹坐标。</p>
+        </section>
+        <section class="ai-section"><div class="section-heading"><h2>AI 共用画板</h2></div><p>白板提供读取选区、添加文字、公式和笔迹的浏览器工具；没有工具支持的聊天也可通过导出的 JSON 交换内容。</p><button id="copyBoard" class="text-button" type="button">复制全板 JSON</button></section>
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+      </aside>
+    </div>
+  </div>
+</body>
+</html>
